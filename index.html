@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PrioritySignal Lab</title>
+    <meta
+      name="description"
+      content="PrioritySignal Lab turns a crowded task list into the real priority stack, delay warnings, stakeholder note, and a cleaner next-step brief."
+    />
+    <meta property="og:title" content="PrioritySignal Lab" />
+    <meta
+      property="og:description"
+      content="Sort noisy requests into must-do work, parked tasks, risk notes, and a forwardable update."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Priority triage for service businesses</p>
+          <h1>PrioritySignal Lab</h1>
+          <p class="hero-text">
+            Feed in a messy work queue and get back the real top priorities,
+            what should be parked, what needs a warning, and a client-safe
+            status note.
+          </p>
+        </div>
+        <div class="hero-card">
+          <p class="mini-label">Best for</p>
+          <ul>
+            <li>freelancers managing scope creep</li>
+            <li>small agencies juggling client requests</li>
+            <li>operators turning noise into clear execution</li>
+          </ul>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel input-panel">
+          <div class="panel-head">
+            <h2>Signal Inputs</h2>
+            <p>Describe the queue and force a ranking.</p>
+          </div>
+
+          <form id="priorityForm">
+            <label>
+              Offer or service
+              <input
+                id="offer"
+                name="offer"
+                type="text"
+                placeholder="Retention design support"
+              />
+            </label>
+
+            <label>
+              Current goal
+              <input
+                id="goal"
+                name="goal"
+                type="text"
+                placeholder="Ship the launch assets before Friday"
+              />
+            </label>
+
+            <label>
+              Active requests
+              <textarea
+                id="requests"
+                name="requests"
+                rows="6"
+                placeholder="Landing page tweaks&#10;Ad creative refresh&#10;Email banner edits&#10;Weekly reporting cleanup&#10;Internal documentation polish"
+              ></textarea>
+            </label>
+
+            <label>
+              Main constraint
+              <input
+                id="constraint"
+                name="constraint"
+                type="text"
+                placeholder="Only 12 hours left this week"
+              />
+            </label>
+
+            <label>
+              What gets hurt if priorities stay blurry?
+              <input
+                id="consequence"
+                name="consequence"
+                type="text"
+                placeholder="Launch slips and revision rounds multiply"
+              />
+            </label>
+
+            <div class="button-row">
+              <button type="submit">Build Priority Stack</button>
+              <button type="button" id="sampleBtn" class="ghost">
+                Load Sample
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel output-panel">
+          <div class="panel-head">
+            <h2>Decision Output</h2>
+            <p>Use these blocks in calls, Slack, or client emails.</p>
+          </div>
+
+          <div class="output-grid">
+            <article class="card">
+              <div class="card-head">
+                <h3>Top 3 Priorities</h3>
+                <button data-copy="priorities">Copy</button>
+              </div>
+              <pre id="priorities"></pre>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Parked Work</h3>
+                <button data-copy="parked">Copy</button>
+              </div>
+              <pre id="parked"></pre>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Risk Warning</h3>
+                <button data-copy="warning">Copy</button>
+              </div>
+              <pre id="warning"></pre>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Stakeholder Update</h3>
+                <button data-copy="update">Copy</button>
+              </div>
+              <pre id="update"></pre>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div>
+          <p class="footer-label">Crypto payout wallet</p>
+          <code id="walletAddress">0xB3e9568A9cbB624403743340358c85CCce130893</code>
+        </div>
+        <button id="copyWallet" class="ghost">Copy Wallet</button>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
